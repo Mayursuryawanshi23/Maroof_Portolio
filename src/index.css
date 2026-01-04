@@ -1,0 +1,180 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Portfolio Design System - Dark Theme with Green/Blue accents */
+
+@layer base {
+  :root {
+    --background: 220 20% 4%;
+    --foreground: 210 20% 95%;
+
+    --card: 220 20% 7%;
+    --card-foreground: 210 20% 95%;
+
+    --popover: 220 20% 7%;
+    --popover-foreground: 210 20% 95%;
+
+    --primary: 160 84% 50%;
+    --primary-foreground: 220 20% 4%;
+
+    --secondary: 200 80% 55%;
+    --secondary-foreground: 220 20% 4%;
+
+    --muted: 220 15% 15%;
+    --muted-foreground: 215 15% 60%;
+
+    --accent: 180 70% 45%;
+    --accent-foreground: 220 20% 4%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 220 15% 18%;
+    --input: 220 15% 18%;
+    --ring: 160 84% 50%;
+
+    --radius: 0.75rem;
+
+    /* Custom portfolio tokens */
+    --gradient-start: 160 84% 50%;
+    --gradient-mid: 180 70% 45%;
+    --gradient-end: 200 80% 55%;
+    
+    --glow-primary: 160 84% 50%;
+    --glow-secondary: 200 80% 55%;
+    
+    --surface-glass: 220 20% 10%;
+    --surface-elevated: 220 18% 12%;
+  }
+
+  .dark {
+    --background: 220 20% 4%;
+    --foreground: 210 20% 95%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Space Grotesk', sans-serif;
+  }
+}
+
+@layer components {
+  .gradient-text {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(
+      135deg,
+      hsl(var(--gradient-start)) 0%,
+      hsl(var(--gradient-mid)) 50%,
+      hsl(var(--gradient-end)) 100%
+    );
+  }
+
+  .gradient-border {
+    position: relative;
+    background: hsl(var(--card));
+    border-radius: var(--radius);
+  }
+
+  .gradient-border::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(
+      135deg,
+      hsl(var(--gradient-start)) 0%,
+      hsl(var(--gradient-mid)) 50%,
+      hsl(var(--gradient-end)) 100%
+    );
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  .glass-card {
+    @apply backdrop-blur-xl border border-border/50;
+    background: hsla(var(--surface-glass), 0.6);
+  }
+
+  .glow-effect {
+    box-shadow: 
+      0 0 20px hsla(var(--glow-primary), 0.15),
+      0 0 40px hsla(var(--glow-secondary), 0.1);
+  }
+
+  .text-glow {
+    text-shadow: 
+      0 0 20px hsla(var(--glow-primary), 0.5),
+      0 0 40px hsla(var(--glow-secondary), 0.3);
+  }
+
+  .animated-bg {
+    background: 
+      radial-gradient(ellipse at 20% 20%, hsla(var(--gradient-start), 0.08) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 80%, hsla(var(--gradient-end), 0.08) 0%, transparent 50%),
+      radial-gradient(ellipse at 50% 50%, hsla(var(--gradient-mid), 0.05) 0%, transparent 60%),
+      hsl(var(--background));
+  }
+
+  .section-heading {
+    @apply text-3xl md:text-4xl font-bold gradient-text mb-4;
+  }
+
+  .nav-link {
+    @apply relative text-muted-foreground hover:text-foreground transition-colors duration-300;
+  }
+
+  .nav-link::after {
+    content: '';
+    @apply absolute bottom-0 left-0 w-0 h-0.5 transition-all duration-300;
+    background: linear-gradient(90deg, hsl(var(--gradient-start)), hsl(var(--gradient-end)));
+  }
+
+  .nav-link:hover::after,
+  .nav-link.active::after {
+    @apply w-full;
+  }
+
+  .nav-link.active {
+    @apply text-foreground;
+  }
+
+  .skill-badge {
+    @apply px-4 py-2 rounded-full text-sm font-medium transition-all duration-300;
+    background: hsla(var(--gradient-start), 0.1);
+    border: 1px solid hsla(var(--gradient-start), 0.3);
+  }
+
+  .skill-badge:hover {
+    background: hsla(var(--gradient-start), 0.2);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 20px hsla(var(--glow-primary), 0.2);
+  }
+}
+
+@layer utilities {
+  .delay-100 { animation-delay: 100ms; }
+  .delay-200 { animation-delay: 200ms; }
+  .delay-300 { animation-delay: 300ms; }
+  .delay-400 { animation-delay: 400ms; }
+  .delay-500 { animation-delay: 500ms; }
+}
